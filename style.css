@@ -14,8 +14,8 @@ body {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
-h1, h2, p { margin: 0 }
-button, a {
+h1, p { margin: 0 }
+a {
   color: inherit;
   background: none;
   border: none;
@@ -26,7 +26,7 @@ button, a {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-button:focus-visible, a:focus-visible { outline: 3px dashed; outline-offset: 6px; outline-color: var(--ink) }
+a:focus-visible { outline: 3px dashed; outline-offset: 6px; outline-color: var(--ink) }
 svg {
   display: block;
   width: 1.3em;
@@ -38,23 +38,22 @@ svg {
   stroke-width: 2.6;
 }
 .symbols { position: absolute; width: 0; height: 0 }
-header, footer, nav, .pager, .brand, .github, .actions, .button, .hello, .turn {
+header, footer, nav, .brand, .github, .actions, .button, .hello {
   display: flex;
   align-items: center;
 }
-header, footer { justify-content: space-between }
-header { min-height: clamp(82px, 13vh, 124px); border-bottom: var(--line) }
+header { justify-content: space-between; min-height: clamp(82px, 13vh, 124px); border-bottom: var(--line) }
 .brand { gap: 12px; font-size: 24px; font-weight: 900; letter-spacing: -1px }
 .brand img { width: 48px; height: auto }
 nav { gap: clamp(24px, 3.2vw, 56px); font-size: 17px; font-weight: 700 }
-nav button { position: relative; min-height: 44px; padding: 0 3px }
-nav button::after {
+.nav-link { display: flex; align-items: center; position: relative; min-height: 44px; padding: 0 3px }
+.nav-link::after {
   content: ""; position: absolute; inset: auto -3px 2px; height: 5px;
   background: currentColor; border-radius: 100% 60% 90% 50%;
   transform: rotate(-4deg) scaleX(0); transition: transform .18s;
 }
-nav button[aria-pressed=true]::after, nav button:hover::after { transform: rotate(-4deg) scaleX(1) }
-.github, .button, .turn {
+.nav-link[aria-current="page"]::after, .nav-link:hover::after { transform: rotate(-4deg) scaleX(1) }
+.github, .button {
   border: var(--line); border-radius: 14px; justify-content: center;
   font-weight: 700; gap: .65em;
   transition: transform .15s, background .15s, color .15s, box-shadow .15s;
@@ -62,36 +61,23 @@ nav button[aria-pressed=true]::after, nav button:hover::after { transform: rotat
 .github { border-radius: 30px; padding: 10px 19px; gap: 9px }
 .external { width: 17px; height: 17px }
 main {
-  perspective: 3200px;
   min-width: 0;
-  margin-inline: -4vw;
-  padding-inline: 4vw;
-  overflow: clip;
+  display: grid;
+  grid-template-columns: 51% 49%;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
 }
-.card {
-  position: relative; height: 100%;
-  transform-style: preserve-3d;
-}
-.ready { transition: transform .62s cubic-bezier(.65,.04,.28,.98) }
-.flipped { transform: rotateY(180deg) }
-.face {
-  position: absolute; inset: 0;
-  display: grid; grid-template-columns: 51% 49%; align-items: center;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.back { transform: rotateY(180deg) }
 .copy { padding-left: 1%; position: relative; z-index: 1 }
 .hello { font-size: clamp(21px, 2vw, 32px); font-weight: 700; gap: 6px; letter-spacing: .045em }
 .hello svg { transform: translateY(-40%); width: 1.5em }
-h1, h2 {
+h1 {
   font-weight: 900; font-size: min(6.38vw, 92px); line-height: 1.12;
   letter-spacing: -.037em; white-space: nowrap; margin: .16em 0 .39em -.035em;
 }
-h2 { font-size: min(5.9vw, 86px); letter-spacing: .025em; margin: .28em 0 .49em }
-h1 span, h2 span { position: relative }
-h1 svg, h2 svg { position: absolute; top: 85%; left: -5%; width: 114%; height: 24% }
-h2 svg { top: 97%; width: 102%; left: -2% }
+.notes { font-size: min(5.9vw, 86px); letter-spacing: .025em; margin: .28em 0 .49em }
+h1 span { position: relative }
+h1 svg { position: absolute; top: 85%; left: -5%; width: 114%; height: 24% }
+.notes svg { top: 97%; width: 102%; left: -2% }
 .intro { font-size: clamp(16px, 1.38vw, 21px); line-height: 1.65; letter-spacing: .02em }
 .actions { gap: clamp(16px, 1.6vw, 28px); margin-top: clamp(26px, 5vh, 52px) }
 .button {
@@ -101,28 +87,22 @@ h2 svg { top: 97%; width: 102%; left: -2% }
 .primary { background: var(--ink); color: white }
 .art { width: 100%; height: 100%; min-height: 0; max-height: 63vh; stroke-width: 7.8 }
 .paw { transform-origin: 398px 340px }
-footer { min-height: clamp(78px, 12vh, 112px); border-top: var(--line) }
+footer { justify-content: center; min-height: clamp(60px, 9vh, 88px); border-top: var(--line) }
 small { font-size: 16px; font-weight: 700; letter-spacing: -.025em }
-.pager { gap: 14px }
-.position { margin-right: 12px; word-spacing: 4px; font: 600 16px/1 monospace }
-.count { font-weight: 900; font-size: 20px }
-.turn { border-radius: 50%; width: 47px; height: 47px }
-.turn:first-of-type svg { transform: rotate(180deg) }
 @media (hover:hover) {
-  .turn:hover, .github:hover { color: white; background: var(--ink) }
+  .github:hover { color: white; background: var(--ink) }
   .button:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink) }
   .art:hover .paw { animation: hello .38s ease-in-out 3 alternate }
 }
 @keyframes hello { 0%,100% { transform: rotate(0) } 50% { transform: rotate(-11deg) } }
 .button:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink) }
-.turn:active { transform: scale(.92) }
 @media (max-width: 960px) {
   body { width: 90% }
   .button { padding: 0 14px }
   .intro { letter-spacing: 0 }
 }
 @media (max-aspect-ratio: 1/1), (max-width: 740px) and (min-height: 510px) {
-  .face {
+  main {
     grid-template-columns: 100%; grid-template-rows: minmax(0, 1fr) auto;
     text-align: center; padding: 1.3dvh 0 5dvh;
   }
@@ -132,7 +112,7 @@ small { font-size: 16px; font-weight: 700; letter-spacing: -.025em }
   .hello { font-size: clamp(18px, 4vw, 26px) }
   .hello svg { position: absolute; margin-left: 6.8em }
   h1 { font-size: min(13vw, 8.3dvh, 86px) }
-  h2 { font-size: min(11vw, 7dvh, 72px) }
+  .notes { font-size: min(11vw, 7dvh, 72px) }
   .actions { margin-top: 3dvh }
   .button { padding: 0 5vw }
   header, footer { min-height: clamp(62px, 9.5dvh, 100px) }
@@ -147,19 +127,14 @@ small { font-size: 16px; font-weight: 700; letter-spacing: -.025em }
   .github .external, .github span { display: none }
   .button { min-height: 46px; font-size: 15px; padding: 0 3.7vw; gap: 8px; border-radius: 12px; box-shadow: 3px 3px var(--ink) }
   .intro { font-size: clamp(13px, 3.8vw, 16px) }
-  .pager { gap: 9px }
-  .turn { width: 39px; height: 39px }
-  .turn svg { width: 19px; height: 19px }
-  .position { font-size: 13px; margin-right: 4px; word-spacing: 0 }
-  .count { font-size: 16px }
   small { font-size: 13px }
 }
 @media (max-height: 510px) and (orientation: landscape) {
   header, footer { min-height: 15dvh }
-  .face { grid-template-columns: 55% 45% }
+  main { grid-template-columns: 55% 45% }
   .hello { font-size: min(4.4dvh, 19px) }
   .intro { font-size: min(2.3vw, 3.8dvh, 15px) }
-  h1, h2 { font-size: min(7vw, 12dvh) }
+  h1 { font-size: min(7vw, 12dvh) }
   .actions { gap: 2vw; margin-top: 4dvh }
   .button { min-height: 11dvh; font-size: min(2.45vw, 4dvh); padding: 0 2vw }
 }
