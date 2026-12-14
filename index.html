@@ -8,13 +8,17 @@
   <script>
     // Preserve bookmarks from the previous single-page site.
     function redirectOldProjectsLink() {
-      if (location.hash === '#projects') location.replace('/projects/' + location.search);
+      if (location.hash === '#projects') {
+        const target = location.protocol === 'file:' ? './projects/index.html' : './projects/';
+        location.replace(target + location.search);
+      }
     }
     window.addEventListener('hashchange', redirectOldProjectsLink);
     redirectOldProjectsLink();
   </script>
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script src="./navigation.js" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -44,12 +48,12 @@
     </g>
   </svg>
   <header>
-    <a class="brand" href="/" aria-label="LiwenXu-dot 首页">
+    <a class="brand" href="./index.html" aria-label="LiwenXu-dot 首页">
       <img src="favicon.svg?v=2" alt="" width="51" height="47">LiwenXu-dot
     </a>
     <nav aria-label="主导航">
-      <a class="nav-link" href="/" aria-current="page">首页</a>
-      <a class="nav-link" href="/projects/">项目</a>
+      <a class="nav-link" href="./index.html" aria-current="page">首页</a>
+      <a class="nav-link" href="./projects/index.html">项目</a>
       <a class="github" href="https://github.com/LiwenXu-dot" aria-label="GitHub 个人主页">
         <svg><use href="#github"/></svg><span>GitHub</span><svg class="external"><use href="#external"/></svg>
       </a>
@@ -61,7 +65,7 @@
       <h1 id="name">LiwenXu-<span>dot<svg viewBox="0 0 150 16" aria-hidden="true"><use href="#wave"/></svg></span>.</h1>
       <p class="intro">这里收录了我的学习笔记和公开项目。</p>
       <div class="actions">
-        <a class="button primary" href="/projects/">查看项目 <svg><use href="#arrow"/></svg></a>
+        <a class="button primary" href="./projects/index.html">查看项目 <svg><use href="#arrow"/></svg></a>
         <a class="button" href="https://liwenxu-dot.github.io/report_daily/">阅读笔记 <svg><use href="#external"/></svg></a>
       </div>
     </div>
@@ -103,7 +107,7 @@
     </svg>
   </main>
   <footer>
-    <small>© LiwenXu-dot</small>
+    <small>© LiwenXu-dot<a href="https://www.yuque.com/alimama_ai-font/vfse9w/fco5g1gifud8lls2">方圆体 © 阿里妈妈</a></small>
   </footer>
 </body>
 </html>

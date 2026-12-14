@@ -1,7 +1,19 @@
+/* 阿里妈妈方圆体 © 阿里妈妈. Original variable font, embedded without modification.
+   https://www.yuque.com/alimama_ai-font/vfse9w/fco5g1gifud8lls2 */
+@font-face {
+  font-family: "FangYuan";
+  src: local("Alimama FangYuanTi VF"), local("AlimamaFangYuanTiVF-Thin"),
+       url("./fonts/AlimamaFangYuanTiVF-Thin.ttf") format("truetype");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   color: #101010;
   background: white;
-  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: "FangYuan", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-variation-settings: "BEVL" 80;
+  font-weight: 450;
   --ink: #101010;
   --line: 3px solid var(--ink);
 }
@@ -43,7 +55,7 @@ header, footer, nav, .brand, .github, .actions, .button, .hello {
   align-items: center;
 }
 header { justify-content: space-between; min-height: clamp(82px, 13vh, 124px); border-bottom: var(--line) }
-.brand { gap: 12px; font-size: 24px; font-weight: 900; letter-spacing: -1px }
+.brand { gap: 12px; font-size: 24px; font-weight: 700; letter-spacing: -.5px }
 .brand img { width: 48px; height: auto }
 nav { gap: clamp(24px, 3.2vw, 56px); font-size: 17px; font-weight: 700 }
 .nav-link { display: flex; align-items: center; position: relative; min-height: 44px; padding: 0 3px }
@@ -71,8 +83,8 @@ main {
 .hello { font-size: clamp(21px, 2vw, 32px); font-weight: 700; gap: 6px; letter-spacing: .045em }
 .hello svg { transform: translateY(-40%); width: 1.5em }
 h1 {
-  font-weight: 900; font-size: min(6.38vw, 92px); line-height: 1.12;
-  letter-spacing: -.037em; white-space: nowrap; margin: .16em 0 .39em -.035em;
+  font-weight: 700; font-size: min(6.38vw, 92px); line-height: 1.12;
+  letter-spacing: -.02em; white-space: nowrap; margin: .16em 0 .39em -.035em;
 }
 .notes { font-size: min(5.9vw, 86px); letter-spacing: .025em; margin: .28em 0 .49em }
 h1 span { position: relative }
@@ -88,7 +100,9 @@ h1 svg { position: absolute; top: 85%; left: -5%; width: 114%; height: 24% }
 .art { width: 100%; height: 100%; min-height: 0; max-height: 63vh; stroke-width: 7.8 }
 .paw { transform-origin: 398px 340px }
 footer { justify-content: center; min-height: clamp(60px, 9vh, 88px); border-top: var(--line) }
-small { font-size: 16px; font-weight: 700; letter-spacing: -.025em }
+small { font-size: 15px; font-weight: 550 }
+small a { margin-left: 1em; padding-left: 1em; border-left: 1px solid; font-weight: 400 }
+small a:hover { text-decoration: underline }
 @media (hover:hover) {
   .github:hover { color: white; background: var(--ink) }
   .button:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink) }
