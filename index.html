@@ -5,57 +5,148 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>LiwenXu-dot · 个人主页</title>
   <meta name="description" content="LiwenXu-dot 的个人主页，收录学习笔记、公开项目和 GitHub 链接。">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="landscape.js"></script>
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="flip.js"></script>
 </head>
-<body id="top">
+<body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.24.79-.55v-2.14c-3.21.7-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.69 1.25 3.35.96.11-.74.41-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.42.36.78 1.06.78 2.14v3.14c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="turn" viewBox="0 0 26 24"><path d="M5 8C8 3 19 3 22 9c4 9-10 13-17 7L2 13m0 7v-7h7"/></symbol>
+    <symbol id="wave" viewBox="0 0 150 16">
+      <path d="M4 11Q46 1 145 6Q74 6 29 13" stroke-width="4"/>
+    </symbol>
+    <g id="spark" fill="white" stroke-width="5">
+      <path d="M0-22Q2-2 17 0Q2 2 0 22Q-2 2-17 0Q-2-2 0-22Z"/>
+    </g>
+    <g id="cat">
+      <!-- The two panels share the same head and whiskers. -->
+      <path fill="white" d="M183 174Q181 112 196 61Q199 47 211 54Q239 67 263 92Q310 81 353 94Q385 71 411 63Q423 60 425 75L428 170C469 233 429 292 307 292C214 292 140 255 183 174Z"/>
+      <path fill="currentColor" d="M184 174Q181 113 196 61Q199 47 211 54Q239 67 263 92Q278 88 294 89C281 101 290 133 264 149C238 167 201 141 184 174Z"/>
+      <path d="M204 107 209 74 237 94Q216 96 204 107Z" fill="white" stroke="white" stroke-width="3"/>
+      <path d="M355 95Q384 72 411 63Q423 60 425 75L427 145Q407 111 355 95Z" fill="currentColor"/>
+      <path d="M387 96 411 82 413 113Z" stroke="white" fill="white" stroke-width="3"/>
+      <path d="M182 172Q192 149 205 139M427 169Q420 149 409 140"/>
+      <g fill="currentColor" stroke="none">
+        <ellipse cx="248" cy="191" rx="10" ry="15"/>
+        <ellipse cx="352" cy="191" rx="10" ry="15"/>
+        <path d="M290 198Q300 194 310 198Q312 203 300 210Q288 203 290 198"/>
+      </g>
+      <path d="M300 206C299 220 284 223 277 213M300 206C301 220 316 223 323 213" stroke-width="5.5"/>
+      <path d="M199 198 150 183M199 215 145 218M403 199 450 184M402 214 454 219" stroke-width="5.5"/>
+    </g>
   </svg>
-  <header class="wrap">
-    <a class="brand" href="#top"><img src="favicon.svg" width="40" height="36" alt="">LiwenXu-dot</a>
+  <header>
+    <button class="brand" data-page="0" aria-label="LiwenXu-dot 首页">
+      <img src="favicon.svg?v=2" alt="" width="51" height="47">LiwenXu-dot
+    </button>
     <nav aria-label="主导航">
-      <a href="#top">首页</a>
-      <a href="#projects">项目</a>
-      <button id="theme" type="button" aria-label="切换到夜间模式" hidden>
-        <svg class="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
-      </button>
+      <button data-page="0" aria-pressed="true">首页</button>
+      <button data-page="1" aria-pressed="false">项目</button>
+      <a class="github" href="https://github.com/LiwenXu-dot" aria-label="GitHub 个人主页">
+        <svg><use href="#github"/></svg><span>GitHub</span><svg class="external"><use href="#external"/></svg>
+      </a>
     </nav>
   </header>
   <main>
-    <section class="hero" aria-labelledby="name">
-      <canvas aria-hidden="true"></canvas>
-      <div class="wrap">
-        <p class="hello">你好，我是</p>
-        <h1 id="name">LiwenXu-dot<span>.</span></h1>
-        <p class="intro">这里收录了我的学习笔记和公开项目。</p>
-        <div class="actions">
-          <a class="primary" href="https://github.com/LiwenXu-dot"><svg><use href="#github"/></svg>GitHub</a>
-          <a class="read" href="https://liwenxu-dot.github.io/report_daily/">阅读笔记 <svg><use href="#external"/></svg></a>
-        </div>
-      </div>
-    </section>
-    <section class="wrap projects" id="projects" aria-labelledby="works">
-      <div class="heading">
-        <h2 id="works">公开项目</h2>
-        <a href="https://github.com/LiwenXu-dot?tab=repositories">全部仓库 <svg><use href="#external"/></svg></a>
-      </div>
-      <div class="grid">
-        <a class="card" href="https://liwenxu-dot.github.io/report_daily/">
-          <div class="card-head">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14q5-2 10 1 5-3 10-1V5q-6-2-10 1v14"/></svg>
-            <svg><use href="#external"/></svg>
+    <div class="card">
+      <section class="face front" aria-labelledby="name">
+        <div class="copy">
+          <p class="hello">你好，我是<svg viewBox="0 0 44 40" aria-hidden="true"><path d="m6 21 3-16m7 20L30 9m-8 25 16-5" stroke-width="4.5"/></svg></p>
+          <h1 id="name">LiwenXu-<span>dot<svg viewBox="0 0 150 16" aria-hidden="true"><use href="#wave"/></svg></span>.</h1>
+          <p class="intro">这里收录了我的学习笔记和公开项目。</p>
+          <div class="actions">
+            <button class="button primary" data-page="1">查看项目 <svg><use href="#turn"/></svg></button>
+            <a class="button" href="https://liwenxu-dot.github.io/report_daily/">阅读笔记 <svg><use href="#external"/></svg></a>
           </div>
-          <h3>学习笔记</h3>
-          <p>动态规划、曲线与曲面的学习记录。</p>
-          <small>report_daily</small>
-        </a>
-      </div>
-    </section>
+        </div>
+        <svg class="art" viewBox="0 0 560 440" aria-hidden="true">
+          <use href="#spark" transform="translate(91 149) scale(1.1)"/>
+          <use href="#spark" transform="translate(122 100) scale(.62)"/>
+          <use href="#spark" transform="translate(494 124) scale(.86)"/>
+          <path d="m157 82-14-15m31-3-4-19M480 195l13-18m3 35 20-6" stroke-width="6"/>
+          <!-- desk and curled tail -->
+          <path d="M30 375H531M91 396h64m15 0h17m190 4h90"/>
+          <path d="M365 336C490 367 490 296 515 305C555 321 508 390 375 361Z" fill="currentColor"/>
+          <path d="M486 331q9 5 12 17m-35-5q8 6 9 15" stroke="white" stroke-width="5"/>
+          <path fill="white" d="M231 272Q178 299 179 370H427Q444 309 397 247Z"/>
+          <use href="#cat" transform="rotate(-6 300 200)"/>
+          <path d="M218 212 213 221M230 212 225 221M374 214 370 223M386 214 382 223" transform="rotate(-6 300 200)" stroke-width="4.5"/>
+          <g class="paw">
+            <path fill="white" d="M378 299Q409 295 420 260C412 253 408 229 424 227Q435 225 441 239C445 212 467 206 474 229C486 210 505 227 496 244C522 241 521 271 491 281Q487 336 432 364L380 370"/>
+            <g fill="currentColor" stroke="none">
+              <ellipse cx="433" cy="247" rx="5" ry="8" transform="rotate(-24 433 247)"/>
+              <ellipse cx="458" cy="233" rx="5.8" ry="8"/>
+              <ellipse cx="484" cy="240" rx="5.5" ry="8" transform="rotate(23 484 240)"/>
+              <ellipse cx="497" cy="260" rx="7" ry="5.5" transform="rotate(-34 497 260)"/>
+              <path d="M446 269C453 247 473 251 478 267Q491 289 466 284Q458 281 449 285Q433 285 446 269Z"/>
+            </g>
+          </g>
+          <!-- open laptop with a fish decal -->
+          <path fill="currentColor" d="M108 239H346Q357 239 360 252L384 355H136Z"/>
+          <path fill="white" d="M134 357 106 252Q103 239 117 239H332Q344 239 347 252L374 357Z"/>
+          <path fill="white" d="M132 356H432Q436 375 411 375H153Q134 375 132 356Z"/>
+          <g transform="translate(241 301) rotate(-10)" stroke-width="5">
+            <path d="M-24 0Q-5-29 22 0Q-5 29-24 0L-39 13V-13Z" fill="currentColor"/>
+            <circle cx="8" cy="-2" r="3" fill="white" stroke="none"/>
+          </g>
+          <path d="M316 255h14m-33 0h4" stroke-width="4"/>
+          <!-- coffee -->
+          <path fill="white" d="M54 313C13 298 15 356 55 347M48 299H113L108 354Q106 375 83 375H75Q54 375 53 355Z"/>
+          <path d="M70 280C81 263 55 261 71 242M89 279Q95 271 88 261" stroke-width="5"/>
+          <path d="M67 331Q80 346 94 331" stroke-width="5"/>
+        </svg>
+      </section>
+      <section class="face back" aria-labelledby="notes" inert>
+        <div class="copy">
+          <p class="hello">公开项目</p>
+          <h2 id="notes">学习<span>笔记<svg viewBox="0 0 150 16" aria-hidden="true"><use href="#wave"/></svg></span></h2>
+          <p class="intro">记录动态规划、曲线与曲面的学习过程。</p>
+          <div class="actions">
+            <a class="button primary" href="https://liwenxu-dot.github.io/report_daily/">打开笔记 <svg><use href="#external"/></svg></a>
+            <a class="button" href="https://github.com/LiwenXu-dot?tab=repositories">全部仓库 <svg><use href="#external"/></svg></a>
+          </div>
+        </div>
+        <svg class="art" viewBox="0 0 560 440" aria-hidden="true">
+          <use href="#spark" transform="translate(487 125)"/>
+          <use href="#spark" transform="translate(513 80) scale(.62)"/>
+          <use href="#spark" transform="translate(87 116) scale(.9)"/>
+          <path d="M27 386H532m-429 19h48m218 0h89"/>
+          <g transform="translate(2 34) scale(.83)">
+            <path d="M112 257Q107 216 91 192M130 254Q136 215 152 199" stroke-width="6"/>
+            <path fill="white" d="M110 228Q59 218 68 172Q107 183 110 228ZM134 228Q129 183 161 172Q173 211 134 228Z"/>
+          </g>
+          <use href="#cat" transform="translate(6 -8) rotate(4 300 200)"/>
+          <g stroke-width="6">
+            <circle cx="254" cy="181" r="33"/><circle cx="358" cy="188" r="33"/>
+            <path d="M287 180q18-11 38 2m-104-9-33-14m203 23 37-12"/>
+          </g>
+          <g fill="white">
+            <path d="M193 386H61Q46 386 46 367Q46 348 61 348H193Z"/>
+            <path d="M186 348H81V311H186Q200 311 200 329Q200 348 186 348Z"/>
+            <path d="M59 311 67 243H174L182 311Z"/>
+            <path d="M158 262Q235 244 328 287Q398 243 491 261L471 361Q395 352 319 384Q247 352 177 361Z" fill="currentColor"/>
+            <path d="M164 246Q240 235 327 278Q403 233 485 244L469 350Q403 342 319 377Q254 341 182 348Z"/>
+            <path d="M172 232Q249 222 326 267Q392 223 476 228L462 337Q371 337 319 374Q258 333 187 335Z"/>
+            <path d="m326 267-7 107M78 367h70m-44-37h56" stroke-width="5"/>
+            <path d="M471 279C516 267 520 333 482 336C452 339 441 292 471 279ZM179 278C139 269 137 328 172 334C207 339 216 291 179 278Z"/>
+            <path d="m182 296 15 4m-19 10 17 4m273-17-11 4m16 10-14 5" stroke-width="4.5"/>
+          </g>
+          <path d="M221 266q36 5 72 22m-67-2 45 14m95-18q32-16 69-21m-73 43 50-17" stroke-width="5"/>
+          <path d="M391 346v48l14-13 15 10v-53Z" fill="currentColor"/>
+        </svg>
+      </section>
+    </div>
   </main>
-  <footer class="wrap"><span>© LiwenXu-dot</span><a href="#top">返回顶部 ↑</a></footer>
+  <footer>
+    <small>© LiwenXu-dot</small>
+    <div class="pager" role="group" aria-label="翻面">
+      <span class="position" aria-live="polite" aria-atomic="true"><b class="count">01</b> / 02</span>
+      <button class="turn" aria-label="上一页" aria-keyshortcuts="ArrowLeft"><svg><use href="#arrow"/></svg></button>
+      <button class="turn" aria-label="下一页" aria-keyshortcuts="ArrowRight"><svg><use href="#arrow"/></svg></button>
+    </div>
+  </footer>
 </body>
 </html>
