@@ -6,8 +6,8 @@
   <title>公开项目 · LiwenXu-dot</title>
   <meta name="description" content="LiwenXu-dot 的学习笔记，记录动态规划、曲线与曲面的学习过程。">
   <link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=4">
-  <script src="../navigation.js" defer></script>
+  <link rel="stylesheet" href="../style.css?v=5">
+  <script src="../navigation.js?v=2" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -40,8 +40,85 @@
       <img src="../brand-cat.svg?v=6" alt="" width="51" height="47">LiwenXu-dot
     </a>
     <nav aria-label="主导航">
-      <a class="nav-link" href="../index.html">首页</a>
-      <a class="nav-link" href="./index.html" aria-current="page">项目</a>
+      <div class="cat-row" role="group" aria-label="猫猫项目导航">
+        <a class="cat-btn cat-logic" href="https://liwenxu-dot.github.io/curated-links/" aria-label="逻辑猫 · Curated Links" data-label="逻辑猫 · Curated Links ↗">
+          <svg viewBox="0 0 80 64" aria-hidden="true">
+            <path d="M50 54C65 55 72 44 67 35C63 29 56 32 58 38" fill="none" stroke="#101010" stroke-width="3.8"/>
+            <path d="M27 33C22 41 21 51 24 57H52C55 51 54 41 49 33Z" fill="#ffffff" stroke="#101010" stroke-width="3.8"/>
+            <path d="M33 46V57M43 46V57M32 37Q38 41 44 37" fill="none" stroke="#101010" stroke-width="2.6"/>
+            <path d="M22 22L21 8Q21 5 24 7L32 13Q38 11 44 13L52 7Q55 5 55 8L54 22C58 34 48 39 38 39C28 39 18 34 22 22Z" fill="#ffffff" stroke="#101010" stroke-width="3.8"/>
+            <path d="M22 20L21 8Q21 5 24 7L31 13Q26 14 22 20Z" fill="#101010" stroke="none"/>
+            <circle cx="31" cy="24" r="5.5" fill="#d8f0ff" stroke="#101010" stroke-width="2.7"/>
+            <circle cx="45" cy="24" r="5.5" fill="#d8f0ff" stroke="#101010" stroke-width="2.7"/>
+            <path d="M36.5 24Q38 22.6 39.5 24M25.5 23L21.5 22M50.5 23L54.5 22" fill="none" stroke="#101010" stroke-width="2.5"/>
+            <circle cx="31" cy="24" r="1.7" fill="#101010" stroke="none"/>
+            <circle cx="45" cy="24" r="1.7" fill="#101010" stroke="none"/>
+            <path d="M35.5 31.5Q37.5 34 38 31.5Q38.5 34 40.5 31.5" fill="none" stroke="#101010" stroke-width="2.2"/>
+            <path d="M19 26L12 24.5M19 29.5L12 30.5M57 26L64 24.5M57 29.5L64 30.5" fill="none" stroke="#101010" stroke-width="2.3"/>
+            <path class="cat-spark" d="M67 9Q67.5 13.5 72 14Q67.5 14.5 67 19Q66.5 14.5 62 14Q66.5 13.5 67 9Z" fill="#fef08a" stroke="#101010" stroke-width="2.1"/>
+          </svg>
+        </a>
+        <button class="cat-btn cat-blue cat-soon" type="button" aria-label="蓝猫 · 敬请期待" data-label="蓝猫 · 敬请期待" data-meow="蓝猫 · 还没想好~">
+          <svg viewBox="0 0 80 64" aria-hidden="true">
+            <path d="M18 55C8 55 6 44 13 40C17 38 20 41 18 45" fill="#b4c8dc" stroke="#101010" stroke-width="3.8"/>
+            <path d="M16 57C12 45 16 29 33 28C48 27 64 34 65 50C65 55 62 57 57 57Z" fill="#b4c8dc" stroke="#101010" stroke-width="3.8"/>
+            <path d="M33 27L33 17Q33 14 37 16L43 20Q49 18 55 20L61 16Q65 14 65 17L65 27C71 37 64 47 49 47C34 47 27 37 33 27Z" fill="#b4c8dc" stroke="#101010" stroke-width="3.8"/>
+            <circle cx="42" cy="33" r="3.6" fill="#fde68a" stroke="#101010" stroke-width="2.2"/>
+            <circle cx="42" cy="33" r="1.4" fill="#101010" stroke="none"/>
+            <circle cx="56" cy="33" r="3.6" fill="#fde68a" stroke="#101010" stroke-width="2.2"/>
+            <circle cx="56" cy="33" r="1.4" fill="#101010" stroke="none"/>
+            <path d="M47.5 36.5Q49 35.5 50.5 36.5Q49 38.5 47.5 36.5Z" fill="#101010" stroke="none"/>
+            <path d="M45 39.5Q47 42 49 39.5Q51 42 53 39.5" fill="none" stroke="#101010" stroke-width="2.2"/>
+            <path d="M31 35L25 34M31 39L25 40M67 35L73 34M67 39L73 40" fill="none" stroke="#101010" stroke-width="2.2"/>
+            <path d="M39 57C39 51 47 51 48 57M50 57C51 51 59 51 59 57" fill="#c7d8e8" stroke="#101010" stroke-width="3.1"/>
+          </svg>
+        </button>
+        <button class="cat-btn cat-calico cat-soon" type="button" aria-label="三花猫 · 敬请期待" data-label="三花猫 · 敬请期待" data-meow="三花猫 · 敬请期待~">
+          <svg viewBox="0 0 80 64" aria-hidden="true">
+            <defs>
+              <clipPath id="calico-body-clip-p">
+                <path d="M22 38C28 32 42 32 49 36L52 57H45L44 47C38 48 33 48 29 47L28 57H21L22 44C20 42 20 39 22 38Z"/>
+              </clipPath>
+              <clipPath id="calico-head-clip-p">
+                <path d="M40 24L40 11Q40 8 43 10L50 15Q54 14 58 15L65 10Q68 8 68 11L68 24C71 34 62 39 54 39C45 39 37 34 40 24Z"/>
+              </clipPath>
+            </defs>
+            <path d="M22 42C10 40 7 25 13 15C16 10 23 12 21 18C19 23 16 33 24 36" fill="#ffffff" stroke="#101010" stroke-width="3.6"/>
+            <circle cx="16.5" cy="15.5" r="3.4" fill="#1e1e1e" stroke="none"/>
+            <path d="M50 42C57 40 62 43 60 47C58 50 52 48 49 46" fill="#ffffff" stroke="#101010" stroke-width="3.6"/>
+            <path d="M22 38C28 32 42 32 49 36L52 57H45L44 47C38 48 33 48 29 47L28 57H21L22 44C20 42 20 39 22 38Z" fill="#ffffff" stroke="none"/>
+            <g clip-path="url(#calico-body-clip-p)" stroke="none">
+              <ellipse cx="35" cy="36" rx="10" ry="7" fill="#f6b46e"/>
+              <circle cx="24" cy="43" r="6" fill="#1e1e1e"/>
+            </g>
+            <path d="M22 38C28 32 42 32 49 36L52 57H45L44 47C38 48 33 48 29 47L28 57H21L22 44C20 42 20 39 22 38Z" fill="none" stroke="#101010" stroke-width="3.6"/>
+            <path d="M40 24L40 11Q40 8 43 10L50 15Q54 14 58 15L65 10Q68 8 68 11L68 24C71 34 62 39 54 39C45 39 37 34 40 24Z" fill="#ffffff" stroke="none"/>
+            <g clip-path="url(#calico-head-clip-p)" stroke="none">
+              <path d="M36 6H53L48 24Q42 24 36 18Z" fill="#f6b46e"/>
+              <path d="M56 6H72V23Q63 23 58 17Z" fill="#1e1e1e"/>
+            </g>
+            <path d="M40 24L40 11Q40 8 43 10L50 15Q54 14 58 15L65 10Q68 8 68 11L68 24C71 34 62 39 54 39C45 39 37 34 40 24Z" fill="none" stroke="#101010" stroke-width="3.6"/>
+            <ellipse cx="48.5" cy="25.5" rx="2" ry="2.7" fill="#101010" stroke="none"/>
+            <ellipse cx="59.5" cy="25.5" rx="2" ry="2.7" fill="#101010" stroke="none"/>
+            <path d="M51 31Q53.5 33.5 54 31Q54.5 33.5 57 31" fill="none" stroke="#101010" stroke-width="2.2"/>
+            <path d="M39 28L34 27M39 31L34 32M69 28L74 27M69 31L74 32" fill="none" stroke="#101010" stroke-width="2.1"/>
+          </svg>
+        </button>
+        <button class="cat-btn cat-orange cat-soon" type="button" aria-label="橘猫 · 敬请期待" data-label="橘猫 · 敬请期待" data-meow="橘猫 · 打盹中 zZ">
+          <svg viewBox="0 0 80 64" aria-hidden="true">
+            <path d="M14 57C11 39 22 25 41 25C59 25 69 38 66 57Z" fill="#fbd38d" stroke="#101010" stroke-width="3.8"/>
+            <path d="M31 27Q33 32 36 33M41 25Q42 30 45 32M51 27Q51 32 53 34" fill="none" stroke="#101010" stroke-width="2.6"/>
+            <path d="M17 42L17 31Q17 28 20 30L26 34Q31 33 36 34L42 30Q45 28 45 31L45 42C48 51 41 57 31 57C21 57 14 51 17 42Z" fill="#fbd38d" stroke="#101010" stroke-width="3.8"/>
+            <path d="M28 34V38M31 33.5V38.5M34 34V38" fill="none" stroke="#101010" stroke-width="2.1"/>
+            <path d="M22.5 44.5Q25 47.5 27.5 44.5M34.5 44.5Q37 47.5 39.5 44.5" fill="none" stroke="#101010" stroke-width="2.4"/>
+            <path d="M29.5 49.5Q31 51.2 32.5 49.5" fill="none" stroke="#101010" stroke-width="2.1"/>
+            <path d="M15 46L10 45M15 49.5L10 50.5M46 46L50 45.5" fill="none" stroke="#101010" stroke-width="2.1"/>
+            <path d="M46 57C54 57 62 55 64 49C65 45 60 43 56 46C53 48 50 51 45 51" fill="#f6b46e" stroke="#101010" stroke-width="3.4"/>
+            <path d="M54 51L55 55M59 48L61 52" fill="none" stroke="#101010" stroke-width="2.1"/>
+            <path class="cat-zzz" d="M54 15H60L54 21H60M63 10H67L63 14H67" fill="none" stroke="#101010" stroke-width="2.1"/>
+          </svg>
+        </button>
+      </div>
       <a class="github" href="https://github.com/LiwenXu-dot" aria-label="GitHub 个人主页">
         <svg><use href="#github"/></svg><span>GitHub</span><svg class="external"><use href="#external"/></svg>
       </a>
