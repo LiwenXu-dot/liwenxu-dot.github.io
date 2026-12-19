@@ -17,8 +17,8 @@
     redirectOldProjectsLink();
   </script>
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=5">
-  <script src="./navigation.js?v=2" defer></script>
+  <link rel="stylesheet" href="./style.css?v=6">
+  <script src="./navigation.js?v=3" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -149,50 +149,79 @@
   </header>
   <main>
     <div class="copy">
-      <p class="hello">你好，我是<svg viewBox="0 0 44 40" aria-hidden="true"><path d="m6 21 3-16m7 20L30 9m-8 25 16-5" stroke-width="4.5"/></svg></p>
       <h1 id="name">LiwenXu-<span>dot<svg viewBox="0 0 150 16" aria-hidden="true"><use href="#wave"/></svg></span>.</h1>
-      <p class="intro">这里收录了我的学习笔记和公开项目。</p>
-      <div class="actions">
-        <a class="button primary" href="./projects/index.html">查看项目 <svg><use href="#arrow"/></svg></a>
-        <a class="button" href="https://liwenxu-dot.github.io/report_daily/">阅读笔记 <svg><use href="#external"/></svg></a>
-      </div>
+      <button class="scrap-note" id="scrap-note" type="button" aria-label="切换一条碎片便签">
+        <span class="note-tape" aria-hidden="true"></span>
+        <span class="note-text" id="note-text">窗外有光，桌上有猫，慢慢逛。</span>
+        <span class="note-foot" aria-hidden="true">
+          <span class="note-index" id="note-index">01 / 06</span>
+          <span class="note-flip">翻一张 ↻</span>
+        </span>
+      </button>
     </div>
-    <svg class="art" viewBox="0 0 560 440" aria-hidden="true">
-      <use href="#spark" transform="translate(91 149) scale(1.1)"/>
-      <use href="#spark" transform="translate(122 100) scale(.62)"/>
-      <use href="#spark" transform="translate(494 124) scale(.86)"/>
-      <path d="m157 82-14-15m31-3-4-19M480 195l13-18m3 35 20-6" stroke-width="6"/>
-      <!-- desk and curled tail -->
-      <path d="M30 375H531M91 396h64m15 0h17m190 4h90"/>
-      <path d="M365 336C490 367 490 296 515 305C555 321 508 390 375 361Z" fill="currentColor"/>
-      <path d="M486 331q9 5 12 17m-35-5q8 6 9 15" stroke="white" stroke-width="5"/>
-      <path fill="white" d="M231 272Q178 299 179 370H427Q444 309 397 247Z"/>
-      <use href="#cat" transform="rotate(-6 300 200)"/>
-      <path d="M218 212 213 221M230 212 225 221M374 214 370 223M386 214 382 223" transform="rotate(-6 300 200)" stroke-width="4.5"/>
-      <g class="paw">
-        <path fill="white" d="M378 299Q409 295 420 260C412 253 408 229 424 227Q435 225 441 239C445 212 467 206 474 229C486 210 505 227 496 244C522 241 521 271 491 281Q487 336 432 364L380 370"/>
-        <g fill="currentColor" stroke="none">
-          <ellipse cx="433" cy="247" rx="5" ry="8" transform="rotate(-24 433 247)"/>
-          <ellipse cx="458" cy="233" rx="5.8" ry="8"/>
-          <ellipse cx="484" cy="240" rx="5.5" ry="8" transform="rotate(23 484 240)"/>
-          <ellipse cx="497" cy="260" rx="7" ry="5.5" transform="rotate(-34 497 260)"/>
-          <path d="M446 269C453 247 473 251 478 267Q491 289 466 284Q458 281 449 285Q433 285 446 269Z"/>
+    <div class="desk-stage">
+      <div class="desk-whisper" id="desk-whisper" role="status" aria-live="polite"></div>
+      <svg class="art" viewBox="0 0 560 440" role="img" aria-label="一只坐在书桌前挥手的猫咪，桌上有电脑、咖啡杯和漂浮的星星，可以点击互动">
+        <!-- twinkling stars -->
+        <g class="desk-item desk-stars" role="button" tabindex="0" aria-label="点击星星触发彩蛋" data-action="stars">
+          <g class="star-one"><use href="#spark" transform="translate(91 149) scale(1.1)"/></g>
+          <g class="star-two"><use href="#spark" transform="translate(122 100) scale(.62)"/></g>
+          <g class="star-three"><use href="#spark" transform="translate(494 124) scale(.86)"/></g>
+          <path d="m157 82-14-15m31-3-4-19M480 195l13-18m3 35 20-6" stroke-width="6"/>
         </g>
-      </g>
-      <!-- open laptop with a fish decal -->
-      <path fill="currentColor" d="M108 239H346Q357 239 360 252L384 355H136Z"/>
-      <path fill="white" d="M134 357 106 252Q103 239 117 239H332Q344 239 347 252L374 357Z"/>
-      <path fill="white" d="M132 356H432Q436 375 411 375H153Q134 375 132 356Z"/>
-      <g transform="translate(241 301) rotate(-10)" stroke-width="5">
-        <path d="M-24 0Q-5-29 22 0Q-5 29-24 0L-39 13V-13Z" fill="currentColor"/>
-        <circle cx="8" cy="-2" r="3" fill="white" stroke="none"/>
-      </g>
-      <path d="M316 255h14m-33 0h4" stroke-width="4"/>
-      <!-- coffee -->
-      <path fill="white" d="M54 313C13 298 15 356 55 347M48 299H113L108 354Q106 375 83 375H75Q54 375 53 355Z"/>
-      <path d="M70 280C81 263 55 261 71 242M89 279Q95 271 88 261" stroke-width="5"/>
-      <path d="M67 331Q80 346 94 331" stroke-width="5"/>
-    </svg>
+        <!-- desk line -->
+        <path d="M30 375H531M91 396h64m15 0h17m190 4h90"/>
+        <!-- curled tail -->
+        <g class="desk-item desk-tail" role="button" tabindex="0" aria-label="碰碰猫尾巴" data-action="tail">
+          <path d="M365 336C490 367 490 296 515 305C555 321 508 390 375 361Z" fill="currentColor"/>
+          <path d="M486 331q9 5 12 17m-35-5q8 6 9 15" stroke="white" stroke-width="5"/>
+        </g>
+        <!-- cat body -->
+        <path fill="white" d="M231 272Q178 299 179 370H427Q444 309 397 247Z"/>
+        <!-- cat head (pettable) -->
+        <g class="desk-item desk-cat" role="button" tabindex="0" aria-label="摸摸猫猫头" data-action="cat">
+          <use href="#cat" transform="rotate(-6 300 200)"/>
+          <path d="M218 212 213 221M230 212 225 221M374 214 370 223M386 214 382 223" transform="rotate(-6 300 200)" stroke-width="4.5"/>
+          <!-- happy squint overlay shown when petted -->
+          <g class="happy-eyes" transform="rotate(-6 300 200)">
+            <ellipse cx="248" cy="191" rx="14" ry="18" fill="white" stroke="none"/>
+            <ellipse cx="352" cy="191" rx="14" ry="18" fill="white" stroke="none"/>
+            <path d="M234 195Q248 176 262 195M338 195Q352 176 366 195" fill="none" stroke="currentColor" stroke-width="7"/>
+          </g>
+          <path class="purr-heart" d="M302 52c-6-11-22-11-22 2 0 11 13 18 22 26 9-8 22-15 22-26 0-13-16-13-22-2Z" fill="#fecdd3" stroke="currentColor" stroke-width="5"/>
+        </g>
+        <!-- waving paw -->
+        <g class="desk-item paw" role="button" tabindex="0" aria-label="和猫爪击掌" data-action="paw">
+          <path fill="white" d="M378 299Q409 295 420 260C412 253 408 229 424 227Q435 225 441 239C445 212 467 206 474 229C486 210 505 227 496 244C522 241 521 271 491 281Q487 336 432 364L380 370"/>
+          <g fill="currentColor" stroke="none">
+            <ellipse cx="433" cy="247" rx="5" ry="8" transform="rotate(-24 433 247)"/>
+            <ellipse cx="458" cy="233" rx="5.8" ry="8"/>
+            <ellipse cx="484" cy="240" rx="5.5" ry="8" transform="rotate(23 484 240)"/>
+            <ellipse cx="497" cy="260" rx="7" ry="5.5" transform="rotate(-34 497 260)"/>
+            <path d="M446 269C453 247 473 251 478 267Q491 289 466 284Q458 281 449 285Q433 285 446 269Z"/>
+          </g>
+        </g>
+        <!-- open laptop with a fish decal (secret door to notes) -->
+        <a class="desk-item desk-laptop" href="https://liwenxu-dot.github.io/report_daily/" aria-label="翻开桌上的小鱼笔记本" data-hint="桌上的笔记本 ↗">
+          <path fill="currentColor" d="M108 239H346Q357 239 360 252L384 355H136Z"/>
+          <path fill="white" d="M134 357 106 252Q103 239 117 239H332Q344 239 347 252L374 357Z"/>
+          <path fill="white" d="M132 356H432Q436 375 411 375H153Q134 375 132 356Z"/>
+          <g class="laptop-fish" transform="translate(241 301) rotate(-10)" stroke-width="5">
+            <path d="M-24 0Q-5-29 22 0Q-5 29-24 0L-39 13V-13Z" fill="currentColor"/>
+            <circle cx="8" cy="-2" r="3" fill="white" stroke="none"/>
+          </g>
+          <path d="M316 255h14m-33 0h4" stroke-width="4"/>
+        </a>
+        <!-- steaming coffee mug -->
+        <g class="desk-item desk-coffee" role="button" tabindex="0" aria-label="点一下桌上的咖啡杯" data-action="coffee">
+          <path fill="white" d="M54 313C13 298 15 356 55 347M48 299H113L108 354Q106 375 83 375H75Q54 375 53 355Z"/>
+          <g class="coffee-steam">
+            <path d="M70 280C81 263 55 261 71 242M89 279Q95 271 88 261" stroke-width="5"/>
+          </g>
+          <path d="M67 331Q80 346 94 331" stroke-width="5"/>
+        </g>
+      </svg>
+    </div>
   </main>
   <footer>
     <small>© LiwenXu-dot<a href="https://www.yuque.com/alimama_ai-font/vfse9w/fco5g1gifud8lls2">方圆体 © 阿里妈妈</a></small>

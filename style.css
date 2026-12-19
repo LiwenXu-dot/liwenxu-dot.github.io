@@ -137,8 +137,148 @@ h1 svg { position: absolute; top: 85%; left: -5%; width: 114%; height: 24% }
   font-size: clamp(16px, 1.3vw, 20px); box-shadow: 4px 4px 0 var(--ink);
 }
 .primary { background: var(--ink); color: white }
-.art { width: 100%; height: 100%; min-height: 0; max-height: 63vh; stroke-width: 7.8 }
-.paw { transform-origin: 398px 340px }
+.scrap-note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  width: min(100%, 390px);
+  margin-top: clamp(26px, 4.6vh, 46px);
+  padding: 24px 24px 16px;
+  text-align: left;
+  background: #fffdf7;
+  border: var(--line);
+  border-radius: 16px 18px 16px 14px;
+  box-shadow: 5px 5px 0 var(--ink);
+  transform: rotate(-1.3deg);
+  transition: transform .22s cubic-bezier(.34, 1.56, .64, 1), box-shadow .18s ease, background .18s ease;
+}
+.note-tape {
+  position: absolute;
+  top: -11px;
+  left: 26px;
+  width: 68px;
+  height: 19px;
+  background: #e0f2fe;
+  border: 2.2px solid var(--ink);
+  border-radius: 4px;
+  transform: rotate(-2.5deg);
+  pointer-events: none;
+}
+.note-text {
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 550;
+  line-height: 1.65;
+  letter-spacing: .015em;
+  min-height: 3.2em;
+  transition: opacity .16s ease, transform .16s ease;
+}
+.scrap-note.is-flipping .note-text {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.scrap-note.is-flipping {
+  transform: rotate(.8deg) scale(.985);
+}
+.note-foot {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 2px dashed rgba(16, 16, 16, .2);
+  font-size: 13px;
+  font-weight: 600;
+  opacity: .7;
+}
+.note-flip { transition: transform .16s ease }
+.desk-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.desk-whisper {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translate(-50%, 6px);
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--ink);
+  background: #ffffff;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity .18s ease, transform .2s cubic-bezier(.34, 1.56, .64, 1);
+}
+.desk-whisper.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.art { width: 100%; height: 100%; min-height: 0; max-height: 63vh; stroke-width: 7.8; overflow: visible }
+.desk-item { cursor: pointer; outline: none }
+.desk-item:focus-visible { filter: drop-shadow(0 0 0 var(--ink)) }
+.paw { transform-origin: 398px 340px; transition: transform .18s ease }
+.desk-cat { transform-origin: 300px 210px; transition: transform .2s ease }
+.desk-coffee { transform-origin: 82px 350px; transition: transform .2s ease }
+.desk-laptop { transform-origin: 250px 310px; transition: transform .2s ease }
+.desk-tail { transform-origin: 372px 348px; transition: transform .2s ease }
+.desk-stars { transform-origin: 300px 140px }
+.happy-eyes { opacity: 0; pointer-events: none; transition: opacity .15s ease }
+.desk-cat.is-petted .happy-eyes { opacity: 1 }
+.purr-heart {
+  opacity: 0;
+  transform-origin: 302px 64px;
+  transform: translateY(18px) scale(.5);
+  pointer-events: none;
+}
+.desk-cat.is-petted .purr-heart { animation: float-heart .95s cubic-bezier(.22, 1, .36, 1) forwards }
+.paw.is-waving { animation: hello .3s ease-in-out 4 alternate }
+.desk-coffee.is-sipping { animation: coffee-wiggle .5s ease-in-out }
+.desk-coffee.is-sipping .coffee-steam { animation: steam-pop .65s ease-out }
+.desk-tail.is-swishing { animation: tail-swish .48s ease-in-out 2 }
+.desk-stars.is-twinkling .star-one { animation: star-pop .55s ease-in-out }
+.desk-stars.is-twinkling .star-two { animation: star-pop .55s .08s ease-in-out }
+.desk-stars.is-twinkling .star-three { animation: star-pop .55s .15s ease-in-out }
+.star-one { transform-origin: 91px 149px }
+.star-two { transform-origin: 122px 100px }
+.star-three { transform-origin: 494px 124px }
+@keyframes float-heart {
+  0% { opacity: 0; transform: translateY(22px) scale(.45) }
+  25% { opacity: 1; transform: translateY(0) scale(1.06) }
+  75% { opacity: 1; transform: translateY(-18px) scale(.98) }
+  100% { opacity: 0; transform: translateY(-30px) scale(.8) }
+}
+@keyframes coffee-wiggle {
+  0%, 100% { transform: rotate(0) }
+  25% { transform: rotate(-6deg) translateY(-4px) }
+  65% { transform: rotate(5deg) translateY(-2px) }
+}
+@keyframes steam-pop {
+  0% { transform: translateY(0); opacity: 1 }
+  50% { transform: translateY(-14px); opacity: .55 }
+  100% { transform: translateY(0); opacity: 1 }
+}
+@keyframes tail-swish {
+  0%, 100% { transform: rotate(0) }
+  40% { transform: rotate(-9deg) }
+  75% { transform: rotate(5deg) }
+}
+@keyframes star-pop {
+  0%, 100% { transform: scale(1) rotate(0) }
+  45% { transform: scale(1.32) rotate(22deg) }
+}
 footer { justify-content: center; min-height: clamp(60px, 9vh, 88px); border-top: var(--line) }
 small { font-size: 15px; font-weight: 550 }
 small a { margin-left: 1em; padding-left: 1em; border-left: 1px solid; font-weight: 400 }
@@ -146,10 +286,20 @@ small a:hover { text-decoration: underline }
 @media (hover:hover) {
   .github:hover { color: white; background: var(--ink) }
   .button:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink) }
-  .art:hover .paw { animation: hello .38s ease-in-out 3 alternate }
+  .scrap-note:hover { transform: rotate(0deg) translate(-2px, -3px); box-shadow: 7px 7px 0 var(--ink); background: #fffbeb }
+  .scrap-note:hover .note-flip { transform: translateX(2px) }
+  .paw:hover { animation: hello .38s ease-in-out 3 alternate }
+  .desk-cat:hover { transform: translateY(-3px) }
+  .desk-coffee:hover { transform: translateY(-4px) rotate(-3deg) }
+  .desk-laptop:hover { transform: translateY(-4px) }
+  .desk-tail:hover { transform: rotate(-5deg) }
+  .desk-stars:hover .star-one,
+  .desk-stars:hover .star-two,
+  .desk-stars:hover .star-three { animation: star-pop .6s ease-in-out }
   .cat-btn:hover { transform: translateY(-5px) }
   .cat-btn:hover::after, .cat-btn:focus-visible::after { opacity: 1; transform: translate(-50%, 0) }
 }
+.scrap-note:active { transform: rotate(-.5deg) translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink) }
 .cat-btn:active { transform: translateY(-1px) scale(.96) }
 @keyframes hello { 0%,100% { transform: rotate(0) } 50% { transform: rotate(-11deg) } }
 .button:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink) }
@@ -163,8 +313,10 @@ small a:hover { text-decoration: underline }
     grid-template-columns: 100%; grid-template-rows: minmax(0, 1fr) auto;
     text-align: center; padding: 1.3dvh 0 5dvh;
   }
-  .art { grid-area: 1/1; max-height: 42dvh; align-self: center }
-  .copy { padding: 0 }
+  .desk-stage, .art { grid-area: 1/1; max-height: 42dvh; align-self: center }
+  .copy { padding: 0; display: flex; flex-direction: column; align-items: center }
+  .scrap-note { margin-top: 2.5dvh; width: min(92vw, 350px); padding: 18px 18px 14px }
+  .desk-whisper { top: -2%; font-size: 13px }
   .hello, .actions { justify-content: center }
   .hello { font-size: clamp(18px, 4vw, 26px) }
   .hello svg { position: absolute; margin-left: 6.8em }
