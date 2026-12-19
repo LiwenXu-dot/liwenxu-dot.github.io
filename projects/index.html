@@ -41,21 +41,34 @@
     </a>
     <nav aria-label="主导航">
       <div class="cat-row" role="group" aria-label="猫猫项目导航">
-        <a class="cat-btn cat-logic" href="https://liwenxu-dot.github.io/curated-links/" aria-label="逻辑猫 · Curated Links" data-label="逻辑猫 · Curated Links ↗">
+        <a class="cat-btn cat-siamese" href="https://liwenxu-dot.github.io/curated-links/" aria-label="暹罗猫 · Curated Links" data-label="暹罗猫 · Curated Links ↗">
           <svg viewBox="0 0 80 64" aria-hidden="true">
-            <path d="M50 54C65 55 72 44 67 35C63 29 56 32 58 38" fill="none" stroke="#101010" stroke-width="3.8"/>
-            <path d="M27 33C22 41 21 51 24 57H52C55 51 54 41 49 33Z" fill="#ffffff" stroke="#101010" stroke-width="3.8"/>
-            <path d="M33 46V57M43 46V57M32 37Q38 41 44 37" fill="none" stroke="#101010" stroke-width="2.6"/>
-            <path d="M22 22L21 8Q21 5 24 7L32 13Q38 11 44 13L52 7Q55 5 55 8L54 22C58 34 48 39 38 39C28 39 18 34 22 22Z" fill="#ffffff" stroke="#101010" stroke-width="3.8"/>
-            <path d="M22 20L21 8Q21 5 24 7L31 13Q26 14 22 20Z" fill="#101010" stroke="none"/>
-            <circle cx="31" cy="24" r="5.5" fill="#d8f0ff" stroke="#101010" stroke-width="2.7"/>
-            <circle cx="45" cy="24" r="5.5" fill="#d8f0ff" stroke="#101010" stroke-width="2.7"/>
-            <path d="M36.5 24Q38 22.6 39.5 24M25.5 23L21.5 22M50.5 23L54.5 22" fill="none" stroke="#101010" stroke-width="2.5"/>
-            <circle cx="31" cy="24" r="1.7" fill="#101010" stroke="none"/>
-            <circle cx="45" cy="24" r="1.7" fill="#101010" stroke="none"/>
-            <path d="M35.5 31.5Q37.5 34 38 31.5Q38.5 34 40.5 31.5" fill="none" stroke="#101010" stroke-width="2.2"/>
-            <path d="M19 26L12 24.5M19 29.5L12 30.5M57 26L64 24.5M57 29.5L64 30.5" fill="none" stroke="#101010" stroke-width="2.3"/>
-            <path class="cat-spark" d="M67 9Q67.5 13.5 72 14Q67.5 14.5 67 19Q66.5 14.5 62 14Q66.5 13.5 67 9Z" fill="#fef08a" stroke="#101010" stroke-width="2.1"/>
+            <defs>
+              <clipPath id="siamese-body-clip-p">
+                <path d="M28 34C24 41 23 50 25 57H51C53 50 52 41 48 34Z"/>
+              </clipPath>
+              <clipPath id="siamese-head-clip-p">
+                <path d="M22 22L19 7Q19 4 22.5 6.5L32 14Q38 12.5 44 14L53.5 6.5Q57 4 57 7L54 22C57 32 47 38 38 38C29 38 19 32 22 22Z"/>
+              </clipPath>
+            </defs>
+            <path d="M49 56C63 57 73 45 68 34C65 28 58 29 59 35C60 39 59 49 48 51" fill="#5a463b" stroke="#101010" stroke-width="3.4"/>
+            <path d="M28 34C24 41 23 50 25 57H51C53 50 52 41 48 34Z" fill="#f6eee0" stroke="none"/>
+            <g clip-path="url(#siamese-body-clip-p)" stroke="none">
+              <rect x="20" y="50" width="36" height="9" fill="#5a463b"/>
+            </g>
+            <path d="M28 34C24 41 23 50 25 57H51C53 50 52 41 48 34Z" fill="none" stroke="#101010" stroke-width="3.6"/>
+            <path d="M34 45V57M42 45V57" fill="none" stroke="#101010" stroke-width="2.6"/>
+            <path d="M22 22L19 7Q19 4 22.5 6.5L32 14Q38 12.5 44 14L53.5 6.5Q57 4 57 7L54 22C57 32 47 38 38 38C29 38 19 32 22 22Z" fill="#f6eee0" stroke="none"/>
+            <g clip-path="url(#siamese-head-clip-p)" stroke="none">
+              <path d="M16 4H33L28 19L18 22Z" fill="#5a463b"/>
+              <path d="M43 4H60L58 22L48 19Z" fill="#5a463b"/>
+              <ellipse cx="38" cy="27.5" rx="11.5" ry="7.8" fill="#8f7565"/>
+            </g>
+            <path d="M22 22L19 7Q19 4 22.5 6.5L32 14Q38 12.5 44 14L53.5 6.5Q57 4 57 7L54 22C57 32 47 38 38 38C29 38 19 32 22 22Z" fill="none" stroke="#101010" stroke-width="3.6"/>
+            <circle cx="32.5" cy="25.5" r="1.7" fill="#101010" stroke="none"/>
+            <circle cx="43.5" cy="25.5" r="1.7" fill="#101010" stroke="none"/>
+            <path d="M36 30.5Q37.5 32.5 38 30.5Q38.5 32.5 40 30.5" fill="none" stroke="#101010" stroke-width="2.1"/>
+            <path d="M20 26L13 24.5M20 29.5L13 30.5M56 26L63 24.5M56 29.5L63 30.5" fill="none" stroke="#101010" stroke-width="2.2"/>
           </svg>
         </a>
         <button class="cat-btn cat-blue cat-soon" type="button" aria-label="蓝猫 · 敬请期待" data-label="蓝猫 · 敬请期待" data-meow="蓝猫 · 还没想好~">
@@ -63,12 +76,10 @@
             <path d="M18 55C8 55 6 44 13 40C17 38 20 41 18 45" fill="#b4c8dc" stroke="#101010" stroke-width="3.8"/>
             <path d="M16 57C12 45 16 29 33 28C48 27 64 34 65 50C65 55 62 57 57 57Z" fill="#b4c8dc" stroke="#101010" stroke-width="3.8"/>
             <path d="M33 27L33 17Q33 14 37 16L43 20Q49 18 55 20L61 16Q65 14 65 17L65 27C71 37 64 47 49 47C34 47 27 37 33 27Z" fill="#b4c8dc" stroke="#101010" stroke-width="3.8"/>
-            <circle cx="42" cy="33" r="3.6" fill="#fde68a" stroke="#101010" stroke-width="2.2"/>
-            <circle cx="42" cy="33" r="1.4" fill="#101010" stroke="none"/>
-            <circle cx="56" cy="33" r="3.6" fill="#fde68a" stroke="#101010" stroke-width="2.2"/>
-            <circle cx="56" cy="33" r="1.4" fill="#101010" stroke="none"/>
-            <path d="M47.5 36.5Q49 35.5 50.5 36.5Q49 38.5 47.5 36.5Z" fill="#101010" stroke="none"/>
-            <path d="M45 39.5Q47 42 49 39.5Q51 42 53 39.5" fill="none" stroke="#101010" stroke-width="2.2"/>
+            <circle cx="42.5" cy="33" r="1.8" fill="#101010" stroke="none"/>
+            <circle cx="55.5" cy="33" r="1.8" fill="#101010" stroke="none"/>
+            <path d="M47.8 36.2Q49 35.4 50.2 36.2Q49 37.8 47.8 36.2Z" fill="#101010" stroke="none"/>
+            <path d="M45.5 39Q47.2 41.2 49 39Q50.8 41.2 52.5 39" fill="none" stroke="#101010" stroke-width="2.1"/>
             <path d="M31 35L25 34M31 39L25 40M67 35L73 34M67 39L73 40" fill="none" stroke="#101010" stroke-width="2.2"/>
             <path d="M39 57C39 51 47 51 48 57M50 57C51 51 59 51 59 57" fill="#c7d8e8" stroke="#101010" stroke-width="3.1"/>
           </svg>
@@ -98,9 +109,9 @@
               <path d="M56 6H72V23Q63 23 58 17Z" fill="#1e1e1e"/>
             </g>
             <path d="M40 24L40 11Q40 8 43 10L50 15Q54 14 58 15L65 10Q68 8 68 11L68 24C71 34 62 39 54 39C45 39 37 34 40 24Z" fill="none" stroke="#101010" stroke-width="3.6"/>
-            <ellipse cx="48.5" cy="25.5" rx="2" ry="2.7" fill="#101010" stroke="none"/>
-            <ellipse cx="59.5" cy="25.5" rx="2" ry="2.7" fill="#101010" stroke="none"/>
-            <path d="M51 31Q53.5 33.5 54 31Q54.5 33.5 57 31" fill="none" stroke="#101010" stroke-width="2.2"/>
+            <circle cx="48.5" cy="25.5" r="1.7" fill="#101010" stroke="none"/>
+            <circle cx="59.5" cy="25.5" r="1.7" fill="#101010" stroke="none"/>
+            <path d="M51 31Q53.5 33.5 54 31Q54.5 33.5 57 31" fill="none" stroke="#101010" stroke-width="2.1"/>
             <path d="M39 28L34 27M39 31L34 32M69 28L74 27M69 31L74 32" fill="none" stroke="#101010" stroke-width="2.1"/>
           </svg>
         </button>
@@ -110,7 +121,7 @@
             <path d="M31 27Q33 32 36 33M41 25Q42 30 45 32M51 27Q51 32 53 34" fill="none" stroke="#101010" stroke-width="2.6"/>
             <path d="M17 42L17 31Q17 28 20 30L26 34Q31 33 36 34L42 30Q45 28 45 31L45 42C48 51 41 57 31 57C21 57 14 51 17 42Z" fill="#fbd38d" stroke="#101010" stroke-width="3.8"/>
             <path d="M28 34V38M31 33.5V38.5M34 34V38" fill="none" stroke="#101010" stroke-width="2.1"/>
-            <path d="M22.5 44.5Q25 47.5 27.5 44.5M34.5 44.5Q37 47.5 39.5 44.5" fill="none" stroke="#101010" stroke-width="2.4"/>
+            <path d="M23 44.5Q25 47 27 44.5M35 44.5Q37 47 39 44.5" fill="none" stroke="#101010" stroke-width="2.3"/>
             <path d="M29.5 49.5Q31 51.2 32.5 49.5" fill="none" stroke="#101010" stroke-width="2.1"/>
             <path d="M15 46L10 45M15 49.5L10 50.5M46 46L50 45.5" fill="none" stroke="#101010" stroke-width="2.1"/>
             <path d="M46 57C54 57 62 55 64 49C65 45 60 43 56 46C53 48 50 51 45 51" fill="#f6b46e" stroke="#101010" stroke-width="3.4"/>
